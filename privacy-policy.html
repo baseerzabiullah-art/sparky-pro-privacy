@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sparky Pro — Privacy Policy</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0c0c10;
+      --surface:   #13131a;
+      --border:    #1f1f2e;
+      --accent:    #443CFF;
+      --accent2:   #7b74ff;
+      --text:      #e8e8f0;
+      --muted:     #6b6b80;
+      --tag-bg:    #1a1a2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .blob {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(68,60,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 120px;
+    }
+
+    header {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 64px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      background: var(--tag-bg);
+      border: 1px solid rgba(68,60,255,0.25);
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    h1 em { font-style: italic; color: var(--accent2); }
+
+    .meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 64px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .toc-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .toc ol { list-style: none; counter-reset: toc; }
+
+    .toc ol li {
+      counter-increment: toc;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 5px 0;
+    }
+
+    .toc ol li::before {
+      content: counter(toc, decimal-leading-zero);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      min-width: 22px;
+    }
+
+    .toc a { color: var(--text); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .toc a:hover { color: var(--accent2); }
+
+    section {
+      margin-bottom: 64px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    section:nth-child(2)  { animation-delay: 0.05s; }
+    section:nth-child(3)  { animation-delay: 0.10s; }
+    section:nth-child(4)  { animation-delay: 0.15s; }
+    section:nth-child(5)  { animation-delay: 0.20s; }
+    section:nth-child(6)  { animation-delay: 0.25s; }
+    section:nth-child(7)  { animation-delay: 0.30s; }
+    section:nth-child(8)  { animation-delay: 0.35s; }
+
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent2);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    p { margin-bottom: 16px; color: #b0b0c0; font-size: 0.95rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 520px) { .data-grid { grid-template-columns: 1fr; } }
+
+    .data-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: border-color 0.2s;
+    }
+
+    .data-card:hover { border-color: rgba(68,60,255,0.4); }
+
+    .data-card-icon { font-size: 1.3rem; margin-bottom: 8px; }
+
+    .data-card-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent2);
+      margin-bottom: 6px;
+    }
+
+    .data-card p { font-size: 0.82rem; margin: 0; color: var(--muted); line-height: 1.5; }
+
+    .highlight {
+      border-left: 2px solid var(--accent);
+      background: rgba(68,60,255,0.06);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .highlight p { color: #c0c0d8; margin: 0; font-size: 0.9rem; }
+
+    code {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--accent2);
+    }
+
+    ul.styled { list-style: none; margin: 16px 0; }
+
+    ul.styled li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      color: #b0b0c0;
+      font-size: 0.92rem;
+    }
+
+    ul.styled li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-family: 'DM Mono', monospace;
+    }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin: 0; letter-spacing: 0.06em; }
+    footer a { color: var(--accent2); text-decoration: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob"></div>
+  <div class="wrapper">
+
+    <header>
+      <div class="badge">Legal Document</div>
+      <h1>Privacy <em>Policy</em></h1>
+      <p class="meta">SPARKY PRO EXTENSION &nbsp;·&nbsp; LAST UPDATED: JUNE 2025 &nbsp;·&nbsp; VERSION 4.0.0</p>
+    </header>
+
+    <nav class="toc">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#data-collected">What Data We Collect</a></li>
+        <li><a href="#how-used">How We Use Your Data</a></li>
+        <li><a href="#third-parties">Third-Party Services</a></li>
+        <li><a href="#storage">Data Storage &amp; Retention</a></li>
+        <li><a href="#rights">Your Rights</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <section id="overview">
+      <p class="section-num">01 —</p>
+      <h2>Overview</h2>
+      <p>Sparky Pro is a browser extension that assists students with educational platforms including Sparx Maths, Sparx Reader, Sparx Science, MathsWatch, and Seneca Learning. This Privacy Policy explains what information the extension collects, why it collects it, and how it is used.</p>
+      <p>By installing and using Sparky Pro, you agree to the practices described in this policy. If you do not agree, please uninstall the extension.</p>
+      <div class="highlight">
+        <p>We do not sell your personal data to third parties. Data collected is used solely to provide and improve the functionality of the Sparky Pro extension.</p>
+      </div>
+    </section>
+
+    <section id="data-collected">
+      <p class="section-num">02 —</p>
+      <h2>What Data We Collect</h2>
+      <p>Sparky Pro collects the following categories of data in order to function:</p>
+      <div class="data-grid">
+        <div class="data-card">
+          <div class="data-card-icon">🔑</div>
+          <p class="data-card-title">Device Fingerprint</p>
+          <p>A unique identifier generated from your browser and hardware characteristics using Fingerprint2. Used to verify your licence and prevent sharing of Pro keys.</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">🔐</div>
+          <p class="data-card-title">Licence Key</p>
+          <p>Your Sparky Pro activation key, stored locally in chrome.storage.local and sent to our API to verify your subscription status.</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">📸</div>
+          <p class="data-card-title">Tab Screenshots</p>
+          <p>Screenshots of your active browser tab are captured and sent to our API to solve maths questions. Screenshots are not stored permanently.</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">📚</div>
+          <p class="data-card-title">Question &amp; Answer Data</p>
+          <p>When questions are answered correctly on Sparx Reader, the question text, story content, and answers may be submitted to our database to build a shared question bank.</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">🌐</div>
+          <p class="data-card-title">Page Content</p>
+          <p>HTML content from supported educational pages is extracted and sent to our API for analysis to generate answers. This content is not stored beyond the duration of a solving session.</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">🔗</div>
+          <p class="data-card-title">Active Tab URL</p>
+          <p>The URL of your active tab is read to determine which educational platform you are using, so the correct solver can be activated.</p>
+        </div>
+      </div>
+      <p>We do <strong>not</strong> collect your name, email address, passwords, payment information, or any data from websites other than those listed in the extension's host permissions.</p>
+    </section>
+
+    <section id="how-used">
+      <p class="section-num">03 —</p>
+      <h2>How We Use Your Data</h2>
+      <ul class="styled">
+        <li>To verify your Sparky Pro licence key and prevent unauthorised use.</li>
+        <li>To process and solve educational questions on supported platforms.</li>
+        <li>To build and improve a shared question-and-answer database that benefits all users.</li>
+        <li>To load dynamic configuration from our servers so the extension stays up to date without requiring reinstallation.</li>
+        <li>To detect and prevent abuse of the service.</li>
+      </ul>
+      <p>We do not use your data for advertising, profiling, or any purpose unrelated to operating Sparky Pro.</p>
+    </section>
+
+    <section id="third-parties">
+      <p class="section-num">04 —</p>
+      <h2>Third-Party Services</h2>
+      <p>Sparky Pro communicates with the following external services:</p>
+      <ul class="styled">
+        <li><strong>api.getsparky.xyz</strong> — Our primary API. Receives your licence key, fingerprint, screenshots, and page content to provide answers.</li>
+        <li><strong>db.getsparky.xyz</strong> — Our database. Stores correctly answered questions to improve the shared question bank.</li>
+        <li><strong>Google Gemini API</strong> (<code>generativelanguage.googleapis.com</code>) — Used for AI-powered question answering. Subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--accent2)">Google's Privacy Policy</a>.</li>
+        <li><strong>Mistral AI API</strong> (<code>api.mistral.ai</code>) — An alternative AI model used for certain question types. Subject to <a href="https://mistral.ai/terms/" target="_blank" rel="noopener" style="color:var(--accent2)">Mistral's Privacy Policy</a>.</li>
+        <li><strong>openfpcdn.io (FingerprintJS)</strong> — Provides the fingerprinting library used for licence verification.</li>
+      </ul>
+      <div class="highlight">
+        <p>We do not share your data with any third party beyond what is necessary to operate the services listed above.</p>
+      </div>
+    </section>
+
+    <section id="storage">
+      <p class="section-num">05 —</p>
+      <h2>Data Storage &amp; Retention</h2>
+      <p>The following data is stored <strong>locally</strong> on your device using Chrome's storage API:</p>
+      <ul class="styled">
+        <li>Your Sparky Pro licence key (<code>sparkyProKey</code>)</li>
+        <li>Your device fingerprint (<code>sparkyFingerprint</code>)</li>
+      </ul>
+      <p>This data is cleared when you uninstall the extension or manually clear Chrome extension storage.</p>
+      <p>Screenshots and page content sent to our API are processed in memory and are <strong>not</strong> permanently stored on our servers. Question and answer data submitted to our database is retained indefinitely to improve the shared question bank.</p>
+      <p>Our servers are located within the United Kingdom. If you are located outside this region, your data may be transferred internationally when contacting our API.</p>
+    </section>
+
+    <section id="rights">
+      <p class="section-num">06 —</p>
+      <h2>Your Rights</h2>
+      <p>Depending on your location, you may have certain rights regarding your data, including:</p>
+      <ul class="styled">
+        <li>The right to request access to data we hold about you.</li>
+        <li>The right to request deletion of your data.</li>
+        <li>The right to object to certain types of processing.</li>
+        <li>The right to withdraw consent at any time by uninstalling the extension.</li>
+      </ul>
+      <p>To exercise any of these rights, please contact us using the details in the Contact section below. We will respond within 30 days.</p>
+    </section>
+
+    <section id="children">
+      <p class="section-num">07 —</p>
+      <h2>Children's Privacy</h2>
+      <p>Sparky Pro is an educational tool intended to be used by students, which may include users under the age of 13. We are committed to protecting children's privacy.</p>
+      <p>We do not knowingly collect personally identifiable information from children. The data we collect (device fingerprints, page content, screenshots) does not include names, email addresses, or other directly identifying information.</p>
+      <p>If you are a parent or guardian and believe your child has submitted personally identifiable information through the extension, please contact us immediately so we can take appropriate action.</p>
+    </section>
+
+    <section id="contact">
+      <p class="section-num">08 —</p>
+      <h2>Contact</h2>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your data, please contact us:</p>
+      <div class="highlight">
+        <p>📧 You can reach us via our Discord server or by opening an issue on our GitHub repository. Contact details are available at <code>getsparky.xyz</code>.</p>
+      </div>
+      <p>We reserve the right to update this Privacy Policy at any time. When we do, the "Last Updated" date at the top of this page will be revised. Continued use of the extension after changes constitutes acceptance of the updated policy.</p>
+    </section>
+
+    <hr/>
+
+    <footer>
+      <p>© 2025 Sparky Pro. All rights reserved.</p>
+      <p>Last updated: June 2025 &nbsp;·&nbsp; <a href="#overview">Back to top ↑</a></p>
+    </footer>
+
+  </div>
+</body>
+</html>
